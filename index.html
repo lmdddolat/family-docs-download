@@ -560,7 +560,7 @@ document.getElementById('faqs').innerHTML=faqs.map(q=>'<details><summary>'+t(q[0
 
 const root=document.documentElement;root.classList.add('js');
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const setLang=l=>{root.lang=l;root.dir=l==='ar'?'rtl':'ltr';document.title=l==='ar'?'مستندات العائلة':'Family Docs landing page';try{localStorage.setItem('fd-lang',l)}catch(e){}};
+const setLang=l=>{root.lang=l;root.dir=l==='ar'?'rtl':'ltr';document.title=l==='ar'?'وثائق العائلة: أوراق عائلتك على هاتفك':'Family Docs: your family\'s papers, safe on your phone';try{localStorage.setItem('fd-lang',l)}catch(e){}};
 let start='en';try{start=localStorage.getItem('fd-lang')||'en'}catch(e){}
 if(location.hash==='#ar')start='ar';
 setLang(start);
