@@ -9,179 +9,235 @@
 <meta property="og:description" content="Your family's papers, safe on your phone. Offline, encrypted, Arabic and English.">
 <meta property="og:image" content="tour-poster-v1271.jpg">
 <meta name="theme-color" content="#eef2ea">
+<meta name="claude:search" content="Family Docs landing page, refined after a design audit: hierarchy, type scale, spacing and accessibility, Arabic and English">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%279%27 fill=%27%2310241d%27/%3E%3Cpath d=%27M9 17l5 5 9-11%27 fill=%27none%27 stroke=%27%23e8cf9c%27 stroke-width=%273.4%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Onest:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Onest:wght@400;500;600&family=Noto+Naskh+Arabic:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#eef2ea;--bg2:#e3eadf;--ink:#10241d;--mu:#56675e;--g:#0f5a45;--g2:#1f8a66;--sand:#e8cf9c;--cor:#e86a4a;--line:#d4ddd0}
+:root{
+ --bg:#eef2ea;--bg2:#e4ebe0;--paper:#fff;--ink:#10241d;--mu:#4f6158;--g:#0f5a45;--g2:#1f8a66;--g-text:#166c4e;--sand:#e8cf9c;--sand-deep:#d4b475;
+ --line:#d4ddd0;--line-strong:#b9c7b8;--phone:#14231d;--dark-line:#30443b;--dark-mu:#b7c4bc;--dark-tx:#f1f4ee;
+ --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;--s9:96px;
+ --section:clamp(80px,9vw,136px);--r-card:28px;--r-pill:999px;
+ --ease-out:cubic-bezier(.16,1,.3,1);
+ --t-display:clamp(48px,7.2vw,96px);--t-h2:clamp(36px,4.6vw,64px);--t-h3:clamp(28px,2.8vw,40px);--t-lead:clamp(18px,1.45vw,20px);--t-body:17px;--t-small:14.5px;
+}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Onest,system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-html[lang=ar] body{font-family:"IBM Plex Sans Arabic",Onest,sans-serif}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Onest,system-ui,sans-serif;font-size:var(--t-body);line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+html[lang=ar] body{font-family:"IBM Plex Sans Arabic",Onest,sans-serif;line-height:1.7}
 .ar{display:none}html[lang=ar] .ar{display:inline}html[lang=ar] .en{display:none}
-a{color:inherit}
-.in{max-width:1200px;margin:0 auto;padding:0 24px}
+::selection{background:var(--sand);color:var(--ink)}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+:focus-visible{outline:2.5px solid var(--g-text);outline-offset:3px;border-radius:8px}
+.dark :focus-visible{outline-color:var(--sand)}
+h1,h2,h3{text-wrap:balance}
+p,li,summary{text-wrap:pretty}
+.skip{position:absolute;inset-inline-start:var(--s4);top:-60px;z-index:50;background:var(--ink);color:#fff;padding:var(--s3) var(--s4);border-radius:var(--r-pill);text-decoration:none;font-weight:600}
+.skip:focus{top:var(--s3)}
+.in{max-width:1200px;margin:0 auto;padding:0 var(--s5)}
 .serif{font-family:"Instrument Serif",serif;font-weight:400}
 html[lang=ar] .serif{font-family:"Noto Naskh Arabic",serif;font-weight:700}
-nav .in{display:flex;align-items:center;gap:24px;height:76px}
-.logo{display:flex;gap:10px;align-items:center;font-weight:700;font-size:18px;text-decoration:none}
-.links{display:flex;gap:24px;margin-inline-start:auto;color:var(--mu);font-size:15px}.links a{text-decoration:none}.links a:hover{color:var(--ink)}
-#lang{font:inherit;font-size:14px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 15px;cursor:pointer;color:var(--ink)}
-.btn{display:inline-flex;align-items:center;gap:9px;background:var(--ink);color:#fff;font-weight:600;text-decoration:none;border-radius:999px;padding:11px 18px;white-space:nowrap}
-@media(max-width:800px){.links{display:none}#lang{margin-inline-start:auto}nav .btn{display:none}}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* nav */
+nav{position:sticky;top:0;z-index:30;transition:background .3s,box-shadow .3s}
+nav.stuck{background:rgba(238,242,234,.86);backdrop-filter:saturate(140%) blur(12px);-webkit-backdrop-filter:saturate(140%) blur(12px);box-shadow:0 1px 0 var(--line)}
+nav .in{display:flex;align-items:center;gap:var(--s5);height:72px}
+.logo{display:flex;gap:10px;align-items:center;font-weight:600;font-size:18px;text-decoration:none;min-height:44px}
+.links{display:flex;gap:var(--s2);margin-inline-start:auto;color:var(--mu);font-size:15px}
+.links a{text-decoration:none;padding:12px 10px;border-radius:10px;transition:color .2s}
+.links a:hover{color:var(--ink)}
+#lang{font:inherit;font-size:14.5px;background:var(--paper);border:1px solid var(--line-strong);border-radius:var(--r-pill);padding:0 16px;min-height:44px;cursor:pointer;color:var(--ink);transition:border-color .2s}
+#lang:hover{border-color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;background:var(--ink);color:#fff;font-weight:600;text-decoration:none;border-radius:var(--r-pill);padding:0 20px;white-space:nowrap;transition:transform .25s var(--ease-out),box-shadow .25s var(--ease-out),background .2s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 24px -10px rgba(16,36,29,.55)}
+.btn:active{transform:none;box-shadow:none}
+.btn svg{flex:none}
+@media(max-width:860px){.links{display:none}#lang{margin-inline-start:auto}nav .btn{padding:0 16px}}
+@media(max-width:380px){nav .btn .lbl{display:none}}
 /* hero */
-header{padding:10px 0 0;text-align:center;overflow:hidden}
-h1{font-size:clamp(52px,9vw,138px);line-height:.92;letter-spacing:-.02em;margin:18px auto 22px;max-width:1100px}
-html[lang=ar] h1{line-height:1.3;letter-spacing:0;font-size:clamp(44px,7.4vw,108px)}
+header{padding:var(--s6) 0 0;text-align:center;overflow:hidden}
+h1{font-size:var(--t-display);line-height:.96;letter-spacing:-.025em;margin:0 auto var(--s5);max-width:15ch}
+html[lang=ar] h1{line-height:1.3;letter-spacing:0;font-size:clamp(42px,6.4vw,84px);max-width:16ch}
 h1 em{color:var(--g2)}
-.lead{font-size:clamp(17px,1.5vw,20px);color:var(--mu);max-width:620px;margin:0 auto;line-height:1.55}
-.ctas{display:flex;gap:12px;justify-content:center;margin-top:28px;flex-wrap:wrap}
-.btn.big{font-size:17px;padding:15px 24px}
-.btn.lite{background:#fff;color:var(--ink);border:1px solid var(--line)}
-.meta{margin-top:14px;font-size:14px;color:var(--mu)}
-.scene{position:relative;height:640px;margin-top:10px;perspective:1300px}
-@media(max-width:700px){.scene{height:560px}}
-.world{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .3s ease-out}
-.phone{position:absolute;left:50%;top:40px;width:300px;aspect-ratio:600/1298;margin-left:-150px;border-radius:46px;background:#14231d;padding:10px;box-shadow:0 60px 90px -30px rgba(16,36,29,.55),0 0 0 1.5px #2b3d35 inset;transform:translateZ(0)}
+.lead{font-size:var(--t-lead);color:var(--mu);max-width:56ch;margin:0 auto;line-height:1.55}
+.ctas{display:flex;gap:var(--s3);justify-content:center;margin-top:var(--s6);flex-wrap:wrap}
+.btn.big{font-size:17px;min-height:54px;padding:0 26px}
+.btn.lite{background:var(--paper);color:var(--ink);box-shadow:0 0 0 1px var(--line-strong) inset}
+.btn.lite:hover{box-shadow:0 0 0 1px var(--ink) inset,0 10px 24px -14px rgba(16,36,29,.4)}
+.meta{margin-top:var(--s4);font-size:var(--t-small);color:var(--mu);font-variant-numeric:tabular-nums}
+.meta a{color:var(--ink)}
+.scene{position:relative;height:710px;margin-top:var(--s5);perspective:1300px}
+@media(max-width:700px){.scene{height:590px}}
+.world{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .5s var(--ease-out)}
+.phone{position:absolute;left:50%;top:36px;width:300px;aspect-ratio:600/1298;margin-left:-150px;border-radius:46px;background:var(--phone);padding:10px;box-shadow:0 2px 0 rgba(255,255,255,.08) inset,0 40px 70px -28px rgba(16,36,29,.5),0 14px 24px -14px rgba(16,36,29,.35);transform:translateZ(0)}
 .phone img{width:100%;height:100%;object-fit:cover;border-radius:37px;display:block}
-@media(max-width:700px){.phone{width:240px;margin-left:-120px}}
-.obj{position:absolute;transform-style:preserve-3d;will-change:transform}
+@media(max-width:700px){.phone{width:236px;margin-left:-118px}}
+.obj{position:absolute;transform-style:preserve-3d}
+.scene.live .obj{will-change:transform}
 .obj .face{position:absolute;inset:0;border-radius:inherit;backface-visibility:hidden}
-/* passport */
 .pp{width:170px;height:236px;border-radius:12px 18px 18px 12px;left:calc(50% - 400px);top:120px}
-.pp .face{background:linear-gradient(145deg,#1b6b52,#0b3f31);box-shadow:inset 6px 0 0 rgba(0,0,0,.18),inset 0 0 0 1px rgba(255,255,255,.12);display:grid;place-items:center;color:#e8cf9c}
+.pp .face{background:linear-gradient(145deg,#1b6b52,#0b3f31);box-shadow:inset 6px 0 0 rgba(0,0,0,.18),inset 0 0 0 1px rgba(255,255,255,.12),0 24px 40px -20px rgba(11,63,49,.6);display:grid;place-items:center;color:var(--sand)}
 .pp .face::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,rgba(255,255,255,.28),transparent 38%)}
 .pp .thick{position:absolute;top:4px;bottom:4px;right:-12px;width:12px;background:repeating-linear-gradient(#f4eedd 0 2px,#d9cfb4 2px 3px);transform:rotateY(90deg);transform-origin:left;border-radius:0 3px 3px 0}
 .pp .em{text-align:center;font-size:12px;letter-spacing:.2em}
 .pp .em svg{display:block;margin:0 auto 12px}
-/* id card */
 .idc{width:250px;height:158px;border-radius:16px;left:calc(50% + 150px);top:90px}
-.idc .face{background:linear-gradient(135deg,#fff 0,#f1f5ee 55%,#dfe9df 100%);box-shadow:0 0 0 1px #cfd9cc inset;padding:16px;display:grid;grid-template-columns:62px minmax(0,1fr);gap:12px;text-align:start}
-.idc .face::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.9) 45%,transparent 60%);background-size:250% 100%;animation:shine 5s ease-in-out infinite}
-@keyframes shine{0%{background-position:120% 0}60%,100%{background-position:-60% 0}}
+.idc .face{background:linear-gradient(135deg,#fff 0,#f1f5ee 55%,#dfe9df 100%);box-shadow:0 0 0 1px #cfd9cc inset,0 22px 36px -20px rgba(16,36,29,.35);padding:16px;display:grid;grid-template-columns:62px minmax(0,1fr);gap:12px;text-align:start}
+.idc .face::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.9) 45%,transparent 60%);background-size:250% 100%;animation:shine 6s var(--ease-out) infinite}
+@keyframes shine{0%{background-position:120% 0}55%,100%{background-position:-60% 0}}
 .idc .ph2{border-radius:8px;background:linear-gradient(160deg,#c3d3c7,#8aa596)}
 .idc .ln{height:7px;border-radius:4px;background:#c5d2c4;margin:6px 0}
 .idc .ln.s{width:55%}.idc .ln.g{background:var(--g2);width:40%}
 .idc .chip{width:30px;height:22px;border-radius:5px;background:linear-gradient(135deg,#e8cf9c,#bf9e5a);margin-top:10px}
 .idc .edge{position:absolute;left:4px;right:4px;bottom:-6px;height:6px;background:#c6d1c4;transform:rotateX(-90deg);transform-origin:top;border-radius:0 0 4px 4px}
-/* receipt */
 .rc{width:150px;height:210px;left:calc(50% + 200px);top:360px}
-.rc .face{background:#fffdf7;border-radius:4px;padding:16px 14px;font-size:11.5px;color:#4c5a52;text-align:start;box-shadow:0 0 0 1px #ece5d4 inset;-webkit-mask:radial-gradient(6px at 50% 100%,#0000 98%,#000) 50% 100%/14px 100% repeat-x;mask:radial-gradient(6px at 50% 100%,#0000 98%,#000) 50% 100%/14px 100% repeat-x}
+.rc .face{background:#fffdf7;border-radius:4px;padding:16px 14px;font-size:11.5px;color:#4c5a52;text-align:start;box-shadow:0 0 0 1px #ece5d4 inset;font-variant-numeric:tabular-nums;-webkit-mask:radial-gradient(6px at 50% 100%,#0000 98%,#000) 50% 100%/14px 100% repeat-x;mask:radial-gradient(6px at 50% 100%,#0000 98%,#000) 50% 100%/14px 100% repeat-x}
 .rc b{display:block;color:var(--ink);font-size:13px;margin-bottom:8px}
 .rc .r{display:flex;justify-content:space-between;border-bottom:1px dashed #e4dccb;padding:5px 0}
-/* car key / badge */
 .bd{width:120px;height:120px;border-radius:30px;left:calc(50% - 330px);top:420px}
-.bd .face{background:linear-gradient(145deg,var(--sand),#d1aa62);display:grid;place-items:center;box-shadow:inset 0 2px 0 rgba(255,255,255,.6)}
+.bd .face{background:linear-gradient(145deg,var(--sand),#d1aa62);display:grid;place-items:center;box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 20px 30px -18px rgba(120,86,20,.55)}
 .bd .face .num{font-family:"Instrument Serif",serif;font-size:56px;line-height:1;color:var(--ink)}
 .bd .face small{display:block;font-size:11px;letter-spacing:.08em;margin-top:-6px}
 @media(max-width:900px){.pp{left:calc(50% - 260px);transform:scale(.7)}.idc{left:calc(50% + 40px);top:20px}.rc{left:calc(50% + 70px);top:360px}.bd{left:calc(50% - 230px)}}
-@media(max-width:600px){.pp{left:-30px;top:110px}.idc{left:auto;right:-60px;top:40px;width:200px;height:126px}.rc{left:auto;right:-20px;top:350px;width:120px;height:170px}.bd{left:-10px;top:380px;width:90px;height:90px}.bd .face .num{font-size:40px}}
+@media(max-width:600px){.pp{left:-44px;top:130px;width:140px;height:196px}.idc{left:auto;right:-70px;top:30px;width:200px;height:126px}.rc{left:auto;right:-30px;top:350px;width:120px;height:170px}.bd{left:-14px;top:400px;width:90px;height:90px}.bd .face .num{font-size:40px}}
 .shadow{position:absolute;left:50%;bottom:10px;width:520px;height:60px;margin-left:-260px;background:radial-gradient(closest-side,rgba(16,36,29,.22),transparent);filter:blur(6px)}
-/* stats strip */
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:20px}
-.stats div{padding:34px 20px;border-inline-start:1px solid var(--line)}
-.stats div:first-child{border-inline-start:0}
-.stats b{display:block;font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(56px,7vw,96px);line-height:.9}
-.stats span{color:var(--mu);font-size:15px}
-@media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div:nth-child(3){border-inline-start:0}.stats div:nth-child(n+3){border-top:1px solid var(--line)}}
-section{padding:110px 0}
-h2{font-size:clamp(40px,5.6vw,80px);line-height:1;letter-spacing:-.015em;margin:0 0 16px}
-html[lang=ar] h2{line-height:1.35;letter-spacing:0;font-size:clamp(34px,4.6vw,64px)}
+/* proof row */
+.proof{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:var(--s5) 0 0;padding:0;list-style:none;border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-align:start}
+.proof li{display:flex;gap:var(--s3);align-items:flex-start;padding:var(--s5) var(--s5) var(--s5) 0}
+.proof li+li{border-inline-start:1px solid var(--line);padding-inline-start:var(--s5)}
+.proof svg{flex:none;width:22px;height:22px;color:var(--g-text);margin-top:2px}
+.proof b{display:block;font-weight:600;font-size:16px;line-height:1.35}
+.proof span.d{display:block;color:var(--mu);font-size:var(--t-small);line-height:1.45;margin-top:2px}
+html[dir=rtl] .proof li{padding:var(--s5) 0 var(--s5) var(--s5)}html[dir=rtl] .proof li+li{padding-inline-start:var(--s5)}
+@media(max-width:900px){.proof{grid-template-columns:repeat(2,minmax(0,1fr))}.proof li:nth-child(3){border-inline-start:0;padding-inline-start:0}.proof li:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:520px){.proof{grid-template-columns:minmax(0,1fr)}.proof li,.proof li+li,html[dir=rtl] .proof li{border-inline-start:0;padding:var(--s4) 0}.proof li+li{border-top:1px solid var(--line)}}
+/* sections */
+section{padding:var(--section) 0}
+.tight-top{padding-top:0}
+h2{font-size:var(--t-h2);line-height:1.02;letter-spacing:-.018em;margin:0 0 var(--s4)}
+html[lang=ar] h2{line-height:1.35;letter-spacing:0;font-size:clamp(32px,4vw,56px)}
 h2 em{color:var(--g2)}
-.sub{color:var(--mu);font-size:18px;max-width:620px;line-height:1.55;margin:0}
+.sub{color:var(--mu);font-size:var(--t-lead);max-width:56ch;line-height:1.55;margin:0}
+.head{margin-bottom:var(--s7)}
 /* horizontal pinned */
-.hz{height:340vh;position:relative}
-.hz .pin{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
-.hz .rail{display:flex;gap:28px;padding-inline-start:max(24px,calc((100vw - 1152px)/2));will-change:transform}
-.slide{flex:0 0 auto;width:min(760px,86vw);display:grid;grid-template-columns:240px minmax(0,1fr);gap:34px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:32px;padding:26px}
+.hz{height:300vh;position:relative}
+.hz .pin{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding-top:72px}
+.hz .rail{display:flex;gap:var(--s5);padding-inline-start:max(24px,calc((100vw - 1152px)/2));padding-inline-end:24px}
+.hz.live .rail{will-change:transform}
+.progress{height:2px;background:var(--line);margin-top:var(--s6);border-radius:2px;overflow:hidden}
+.progress i{display:block;height:100%;width:100%;background:var(--ink);transform-origin:left;transform:scaleX(0)}
+html[dir=rtl] .progress i{transform-origin:right}
+.slide{flex:0 0 auto;width:min(760px,86vw);display:grid;grid-template-columns:232px minmax(0,1fr);gap:var(--s6);align-items:center;background:var(--paper);border-radius:var(--r-card);padding:var(--s5);box-shadow:0 0 0 1px var(--line) inset}
 .slide:nth-child(2n){background:var(--bg2)}
-.slide .ph{border-radius:30px;background:#14231d;padding:7px}
-.slide .ph img{width:100%;display:block;border-radius:24px}
-.slide h3{font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(32px,3.4vw,46px);line-height:1.02;margin:0 0 12px}
-html[lang=ar] .slide h3{font-family:"Noto Naskh Arabic",serif;font-weight:700;line-height:1.4}
-.slide p{color:var(--mu);font-size:17px;line-height:1.55;margin:0}
-@media(max-width:700px){.hz{height:auto}.hz .pin{position:relative;height:auto;padding:20px 0}.hz .rail{flex-direction:column;transform:none!important;padding:0 24px}.slide{width:auto;grid-template-columns:minmax(0,1fr);text-align:center}.slide .ph{width:200px;margin:0 auto}}
-.tour{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(30px,6vw,90px);align-items:center}
+.slide .ph{border-radius:30px;background:var(--phone);padding:7px}
+.slide .ph img{width:100%;height:auto;display:block;border-radius:24px}
+.slide h3{font-family:"Instrument Serif",serif;font-weight:400;font-size:var(--t-h3);line-height:1.05;margin:0 0 var(--s3);letter-spacing:-.01em}
+html[lang=ar] .slide h3{font-family:"Noto Naskh Arabic",serif;font-weight:700;line-height:1.45;font-size:clamp(24px,2.4vw,34px)}
+.slide h3 em{color:var(--g2)}
+.slide p{color:var(--mu);font-size:var(--t-body);line-height:1.6;margin:0;max-width:40ch}
+@media(max-width:700px){.hz{height:auto}.hz .pin{position:relative;height:auto;padding:var(--section) 0 var(--s4)}.hz .rail{flex-direction:column;transform:none!important;padding:0 var(--s5)}.progress{display:none}.slide{width:auto;grid-template-columns:minmax(0,1fr);text-align:center;gap:var(--s5)}.slide .ph{width:200px;margin:0 auto}.slide p{margin:0 auto}}
+/* tour */
+.tour{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(32px,6vw,96px);align-items:center}
 @media(max-width:860px){.tour{grid-template-columns:minmax(0,1fr)}}
-.tour .ph{border-radius:40px;background:#14231d;padding:9px;box-shadow:0 50px 80px -30px rgba(16,36,29,.5);justify-self:center;width:min(340px,80vw)}
-.tour video{width:100%;display:block;border-radius:32px;background:#000;aspect-ratio:9/16}
-.tour ol{list-style:none;padding:0;margin:26px 0 0;counter-reset:k}
-.tour li{display:flex;gap:16px;align-items:baseline;border-top:1px solid var(--line);padding:14px 0;font-size:18px}
-.tour li span.t{font-family:"Instrument Serif",serif;font-size:22px;color:var(--g2);min-width:48px}
-/* list */
-.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:40px;border-top:1px solid var(--line)}
-.feat div{padding:28px 24px 28px 0;border-bottom:1px solid var(--line)}
-html[dir=rtl] .feat div{padding:28px 0 28px 24px}
-.feat h3{font-size:20px;margin:0 0 6px}
-.feat p{margin:0;color:var(--mu);line-height:1.5}
+.tour .ph{border-radius:40px;background:var(--phone);padding:9px;box-shadow:0 40px 70px -28px rgba(16,36,29,.5);justify-self:center;width:min(340px,80vw)}
+.tour video{width:100%;height:auto;display:block;border-radius:32px;background:#000;aspect-ratio:9/16}
+.tour ol{list-style:none;padding:0;margin:var(--s6) 0 0;max-width:520px}
+.tour li{display:flex;gap:var(--s4);align-items:baseline;border-top:1px solid var(--line);padding:var(--s4) 0;font-size:var(--t-body)}
+.tour li:last-child{border-bottom:1px solid var(--line)}
+.tour li span.t{font-variant-numeric:tabular-nums;font-weight:600;font-size:15px;color:var(--g-text);min-width:44px}
+/* features */
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--s6);border-top:1px solid var(--line)}
+.feat div{padding:var(--s5) 0;border-bottom:1px solid var(--line)}
+.feat h3{font-size:18px;font-weight:600;margin:0 0 var(--s1);line-height:1.35}
+.feat p{margin:0;color:var(--mu);font-size:16px;line-height:1.55;max-width:36ch}
 @media(max-width:860px){.feat{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.feat{grid-template-columns:minmax(0,1fr)}}
 /* privacy */
-.dark{background:var(--ink);color:#f1f4ee;border-radius:40px;padding:clamp(30px,6vw,80px);position:relative;overflow:hidden}
-.dark .sub{color:#b7c4bc}
+.dark{background:var(--ink);color:var(--dark-tx);border-radius:40px;padding:clamp(32px,6vw,88px);position:relative;overflow:hidden}
+.dark h2{max-width:18ch}
+.dark .sub{color:var(--dark-mu);font-size:18px}
 .dark h2 em{color:var(--sand)}
-.dark .lock{position:absolute;inset-inline-end:-40px;bottom:-60px;opacity:.12}
-.dark ul{list-style:none;padding:0;margin:30px 0 0;display:flex;gap:12px;flex-wrap:wrap}
-.dark li{border:1px solid #30443b;border-radius:999px;padding:10px 16px}
+.dark .lock{position:absolute;inset-inline-end:-40px;bottom:-60px;opacity:.1;pointer-events:none}
+.dark ul{list-style:none;padding:0;margin:var(--s6) 0 0;display:flex;gap:var(--s3);flex-wrap:wrap}
+.dark li{display:inline-flex;align-items:center;gap:var(--s2);border:1px solid var(--dark-line);border-radius:var(--r-pill);padding:10px 16px;font-size:15.5px}
+.dark li svg{width:16px;height:16px;color:var(--sand);flex:none}
 /* price */
-.prices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:40px;max-width:900px}
+.prices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4);max-width:920px}
 @media(max-width:700px){.prices{grid-template-columns:minmax(0,1fr)}}
-.pr{background:#fff;border:1px solid var(--line);border-radius:28px;padding:30px}
-.pr.pro{background:var(--sand);border-color:#d4b475}
-.pr .amt{font-family:"Instrument Serif",serif;font-size:60px;line-height:1;margin:8px 0 16px}
-.pr ul{list-style:none;padding:0;margin:0;display:grid;gap:9px}
-.pr li::before{content:"✓";color:var(--g2);margin-inline-end:9px;font-weight:700}
-.note{color:var(--mu);font-size:14px;margin-top:14px}
-details{border-bottom:1px solid var(--line);padding:22px 0}
-summary{cursor:pointer;font-size:19px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:16px}
-summary::after{content:"+";font-size:26px;line-height:1;color:var(--g2)}
-details[open] summary::after{content:"–"}
-details p{color:var(--mu);margin:12px 0 0;line-height:1.55;max-width:760px}
-.end{text-align:center;padding:100px 0 70px}
-.end h2{font-size:clamp(50px,8vw,120px)}
-footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--mu);font-size:14px;text-align:center}
-.rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}.rv.vis{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+.pr{background:var(--paper);border-radius:var(--r-card);padding:var(--s6);box-shadow:0 0 0 1px var(--line) inset}
+.pr.pro{background:var(--sand);box-shadow:0 0 0 1px var(--sand-deep) inset,0 30px 50px -34px rgba(120,86,20,.55)}
+.pr h3{font-size:16px;font-weight:600;margin:0;letter-spacing:.01em}
+.pr .amt{font-family:"Instrument Serif",serif;font-size:clamp(48px,5vw,64px);line-height:1;margin:var(--s3) 0 var(--s5);font-variant-numeric:lining-nums}
+html[lang=ar] .pr .amt{font-family:"Noto Naskh Arabic",serif;font-weight:700;font-size:clamp(38px,4vw,52px);line-height:1.3}
+.pr ul{list-style:none;padding:0;margin:0;display:grid;gap:var(--s3)}
+.pr li{display:flex;gap:var(--s3);align-items:flex-start}
+.pr li svg{flex:none;width:18px;height:18px;margin-top:4px;color:var(--g-text)}
+.pr.pro li svg{color:var(--ink)}
+.note{color:var(--mu);font-size:var(--t-small);margin-top:var(--s4)}
+.faqh{font-size:clamp(32px,3.6vw,48px);margin:var(--s9) 0 var(--s5)}
+html[lang=ar] .faqh{font-size:clamp(28px,3.2vw,42px)}
+#faqs{max-width:900px;border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-size:18px;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:var(--s5);padding:var(--s5) 0;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary .pl{flex:none;position:relative;width:16px;height:16px}
+summary .pl::before,summary .pl::after{content:"";position:absolute;inset:7px 0 auto;height:2px;background:var(--g-text);border-radius:2px;transition:transform .3s var(--ease-out)}
+summary .pl::after{transform:rotate(90deg)}
+details[open] summary .pl::after{transform:rotate(0)}
+summary:hover{color:var(--g-text)}
+details p{color:var(--mu);margin:0 0 var(--s5);line-height:1.65;max-width:68ch}
+.end{text-align:center;padding:var(--section) 0 var(--s8)}
+.end h2{font-size:clamp(48px,7vw,96px);margin-bottom:var(--s6)}
+html[lang=ar] .end h2{font-size:clamp(38px,5.6vw,72px)}
+.end .meta{max-width:60ch;margin-inline:auto}
+footer{border-top:1px solid var(--line);padding:var(--s6) 0 var(--s7);color:var(--mu);font-size:var(--t-small);text-align:center}
+footer a{color:var(--ink)}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .9s var(--ease-out),transform .9s var(--ease-out)}.rv.vis{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}
+ .hz{height:auto}.hz .pin{position:relative;height:auto;padding:var(--section) 0 var(--s4)}.hz .rail{flex-wrap:wrap;transform:none!important;padding:0 var(--s5);max-width:1200px;margin:0 auto}.progress{display:none}.slide{width:min(560px,100%)}}
 </style>
 </head>
 <body id="top">
-<nav><div class="in">
- <a class="logo" href="#top"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#10241d"/><path d="M9 17l5 5 9-11" fill="none" stroke="#e8cf9c" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="en">Family Docs</span><span class="ar">وثائق العائلة</span></a>
+<a class="skip" href="#main"><span class="en">Skip to content</span><span class="ar">انتقل إلى المحتوى</span></a>
+<nav id="nav" aria-label="Main"><div class="in">
+ <a class="logo" href="#top"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="9" fill="#10241d"/><path d="M9 17l5 5 9-11" fill="none" stroke="#e8cf9c" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="en">Family Docs</span><span class="ar">وثائق العائلة</span></a>
  <div class="links"><a href="#how"><span class="en">How it works</span><span class="ar">كيف يعمل</span></a><a href="#tour"><span class="en">Video tour</span><span class="ar">جولة فيديو</span></a><a href="#privacy"><span class="en">Privacy</span><span class="ar">الخصوصية</span></a><a href="#price"><span class="en">Price</span><span class="ar">السعر</span></a><a href="#faq"><span class="en">FAQ</span><span class="ar">الأسئلة</span></a></div>
- <button id="lang" aria-label="Switch language">العربية</button>
- <a class="btn" href="#get"><span class="en">Download</span><span class="ar">حمّل</span></a>
+ <button id="lang" type="button" lang="ar" title="Switch language">العربية</button>
+ <a class="btn" href="https://github.com/lmdddolat/family-docs-download/releases/latest/download/family-docs.apk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg><span class="lbl"><span class="en">Download</span><span class="ar">حمّل</span></span></a>
 </div></nav>
 
-<header>
+<header id="main">
  <div class="in">
   <h1 class="serif"><span class="en">Every family paper, <em>finally</em> in one place.</span><span class="ar">كل أوراق العائلة، <em>أخيراً</em> في مكان واحد.</span></h1>
   <p class="lead"><span class="en">Passports, Emirates IDs, visas, car papers, receipts and warranties, read in Arabic or English and kept encrypted on your phone, with reminders before anything runs out.</span><span class="ar">الجوازات والهويات والإقامات وأوراق السيارة والإيصالات والضمانات، تُقرأ بالعربية أو الإنجليزية وتُحفظ مشفّرة على هاتفك، مع تذكير قبل انتهاء أي منها.</span></p>
-  <div class="ctas"><a class="btn big" href="#get"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg><span class="en">Download for Android</span><span class="ar">حمّل لأندرويد</span></a><a class="btn big lite" href="#how"><span class="en">How it works</span><span class="ar">كيف يعمل</span></a></div>
-  <div class="meta"><span class="en">Free · version 1.27.3 · 100 MB · no account</span><span class="ar">مجاني · الإصدار 1.27.3 · 100 ميغابايت · بلا حساب</span></div>
+  <div class="ctas"><a class="btn big" href="https://github.com/lmdddolat/family-docs-download/releases/latest/download/family-docs.apk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg><span class="en">Download for Android</span><span class="ar">حمّل لأندرويد</span></a><a class="btn big lite" href="#tour"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z"/></svg><span class="en">Watch the 1-minute tour</span><span class="ar">شاهد الجولة في دقيقة</span></a></div>
+  <p class="meta"><span class="en">Free · version 1.27.3 · 100 MB · Android · no account</span><span class="ar">مجاني · الإصدار 1.27.3 · 100 ميغابايت · أندرويد · بلا حساب</span></p>
  </div>
- <div class="scene" id="scene">
+ <div class="scene" id="scene" aria-hidden="true">
   <div class="world" id="world">
    <div class="shadow"></div>
-   <div class="phone"><img id="heroimg" src="s_home-v1271.webp" alt="Family Docs home screen with a made-up family"></div>
+   <div class="phone"><img id="heroimg" src="s_home-v1271.webp" alt="" width="600" height="1298" fetchpriority="high"></div>
    <div class="obj pp" data-d="140" data-r="-18" data-x="-8"><div class="face"><div class="em"><svg width="54" height="54" viewBox="0 0 54 54" fill="none" stroke="#e8cf9c" stroke-width="1.6"><circle cx="27" cy="27" r="20"/><ellipse cx="27" cy="27" rx="9" ry="20"/><path d="M7 27h40M10 17h34M10 37h34"/></svg>PASSPORT<br><span style="letter-spacing:0;font-family:'Noto Naskh Arabic',serif;font-size:14px">جواز سفر</span></div></div><div class="thick"></div></div>
    <div class="obj idc" data-d="90" data-r="14" data-x="10"><div class="face"><div class="ph2"></div><div><div class="ln g"></div><div class="ln"></div><div class="ln s"></div><div class="chip"></div></div></div><div class="edge"></div></div>
    <div class="obj rc" data-d="180" data-r="10" data-x="-6"><div class="face"><b><span class="en">Receipt</span><span class="ar">إيصال</span></b><div class="r"><span><span class="en">Washer</span><span class="ar">غسالة</span></span><span>1,899</span></div><div class="r"><span><span class="en">Serial</span><span class="ar">تسلسلي</span></span><span>WM-48</span></div><div class="r"><span><span class="en">Warranty</span><span class="ar">ضمان</span></span><span>2 y</span></div></div></div>
    <div class="obj bd" data-d="210" data-r="-12" data-x="14"><div class="face"><div><span class="num">21</span><small><span class="en">DAYS LEFT</span><span class="ar">يوماً متبقياً</span></small></div></div></div>
   </div>
  </div>
- <div class="in"><div class="stats"><div><b>0</b><span class="en">servers</span><span class="ar">خوادم</span></div><div><b>0</b><span class="en">accounts</span><span class="ar">حسابات</span></div><div><b>2</b><span class="en">languages</span><span class="ar">لغتان</span></div><div><b>3</b><span class="en">reminders before every expiry</span><span class="ar">تذكيرات قبل كل انتهاء</span></div></div></div>
+ <div class="in"><ul class="proof"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16v5H4zM4 13h16v5H4z"/><path d="M3 3l18 18"/></svg><span><b><span class="en">No servers</span><span class="ar">بلا خوادم</span></b><span class="d"><span class="en">Nothing is sent to a server.</span><span class="ar">لا يُرسل شيء إلى أي خادم.</span></span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-3.6 3.8-5.5 7-5.5s6 1.9 7 5.5"/><path d="M3 3l18 18"/></svg><span><b><span class="en">No account</span><span class="ar">بلا حساب</span></b><span class="d"><span class="en">No sign-up, email or password to leak.</span><span class="ar">بلا تسجيل أو بريد أو كلمة مرور تتسرب.</span></span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h9M8.5 4v2c0 4-2 7-5 8.5M6 10c1.3 2 3.5 3.6 6 4.5"/><path d="M13.5 20l4-9 4 9M15 17h5"/></svg><span><b><span class="en">Arabic and English</span><span class="ar">العربية والإنجليزية</span></b><span class="d"><span class="en">Every screen and the reading work in both.</span><span class="ar">كل الشاشات والقراءة باللغتين.</span></span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></svg><span><b><span class="en">4 reminders</span><span class="ar">4 تذكيرات</span></b><span class="d"><span class="en">90, 30, 7 and 1 day before every expiry.</span><span class="ar">قبل 90 و30 و7 أيام ويوم واحد من كل انتهاء.</span></span></span></li></ul></div>
 </header>
 
-<div class="hz" id="how"><div class="pin">
- <div class="in" style="margin-bottom:34px"><h2 class="serif"><span class="en">A minute with the <em>real app</em></span><span class="ar">دقيقة مع <em>التطبيق الحقيقي</em></span></h2></div>
+<section class="hz" id="how" aria-labelledby="how-h" style="padding:0"><div class="pin">
+ <div class="in head" style="margin-bottom:var(--s6)"><h2 class="serif" id="how-h"><span class="en">A minute with the <em>real app</em></span><span class="ar">دقيقة مع <em>التطبيق الحقيقي</em></span></h2></div>
  <div class="rail" id="rail"></div>
-</div></div>
+ <div class="in"><div class="progress" aria-hidden="true"><i id="prog"></i></div></div>
+</div></section>
 
 
-<section id="tour" style="padding-top:40px">
+<section id="tour" aria-labelledby="tour-h">
  <div class="in tour">
   <div>
-   <h2 class="serif rv"><span class="en">The one-minute <em>tour</em></span><span class="ar">جولة <em>في دقيقة</em></span></h2>
+   <h2 class="serif rv" id="tour-h"><span class="en">The one-minute <em>tour</em></span><span class="ar">جولة <em>في دقيقة</em></span></h2>
    <p class="sub rv"><span class="en">Real screens from version 1.27.1, filled with a made-up family, with captions in English and Arabic.</span><span class="ar">شاشات حقيقية من الإصدار 1.27.1 لعائلة افتراضية، مع شرح بالعربية والإنجليزية.</span></p>
    <ol>
     <li><span class="t">0:00</span><span><span class="en">What needs you this month</span><span class="ar">ما يحتاجك هذا الشهر</span></span></li>
@@ -191,44 +247,44 @@ footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--mu);font
     <li><span class="t">0:46</span><span><span class="en">The app in Arabic</span><span class="ar">التطبيق بالعربية</span></span></li>
    </ol>
   </div>
-  <div class="ph rv"><video controls muted playsinline preload="metadata" poster="tour-poster-v1271.jpg"><source src="tour-v1271.mp4" type="video/mp4"></video></div>
+  <div class="ph rv"><video controls muted playsinline preload="metadata" poster="tour-poster-v1271.jpg" width="720" height="1280" aria-label="Family Docs one-minute video tour, no sound, captions on screen" title="Family Docs video tour"><source src="tour-v1271.mp4" type="video/mp4"></video></div>
  </div>
 </section>
 
-<section style="padding-top:60px">
+<section class="tight-top" aria-labelledby="more-h">
  <div class="in">
-  <h2 class="serif rv"><span class="en">And the little things that <em>save a trip</em></span><span class="ar">والتفاصيل الصغيرة التي <em>توفّر مشواراً</em></span></h2>
+  <h2 class="serif rv head" id="more-h"><span class="en">And the little things that <em>save a trip</em></span><span class="ar">والتفاصيل الصغيرة التي <em>توفّر مشواراً</em></span></h2>
   <div class="feat" id="feat"></div>
  </div>
 </section>
 
-<section id="privacy" style="padding-top:0">
+<section id="privacy" class="tight-top" aria-labelledby="priv-h">
  <div class="in"><div class="dark rv">
-  <svg class="lock" width="380" height="380" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>
-  <h2 class="serif"><span class="en">It can't upload your passport. <em>It has no internet.</em></span><span class="ar">لا يمكنه رفع جوازك. <em>فلا إنترنت فيه.</em></span></h2>
+  <svg class="lock" width="380" height="380" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1" aria-hidden="true" focusable="false"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>
+  <h2 class="serif" id="priv-h"><span class="en">It can't upload your passport. <em>It has no internet.</em></span><span class="ar">لا يمكنه رفع جوازك. <em>فلا إنترنت فيه.</em></span></h2>
   <p class="sub"><span class="en">Everything is encrypted on the phone and opens with your PIN or fingerprint. Check the permissions yourself in Android settings.</span><span class="ar">كل شيء مشفّر على الهاتف ويفتح برمزك أو بصمتك. تحقق من الأذونات بنفسك في إعدادات أندرويد.</span></p>
-  <ul><li><span class="en">No internet permission</span><span class="ar">بلا إذن إنترنت</span></li><li><span class="en">No account or email</span><span class="ar">بلا حساب أو بريد</span></li><li><span class="en">No cloud, no AI service</span><span class="ar">بلا سحابة أو ذكاء اصطناعي خارجي</span></li><li><span class="en">PIN and fingerprint lock</span><span class="ar">قفل بالرمز والبصمة</span></li></ul>
+  <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="en">No internet permission</span><span class="ar">بلا إذن إنترنت</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="en">No account or email</span><span class="ar">بلا حساب أو بريد</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="en">No cloud, no AI service</span><span class="ar">بلا سحابة أو ذكاء اصطناعي خارجي</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="en">PIN and fingerprint lock</span><span class="ar">قفل بالرمز والبصمة</span></li></ul>
  </div></div>
 </section>
 
-<section id="price" style="padding-top:0">
+<section id="price" aria-labelledby="price-h">
  <div class="in">
-  <h2 class="serif rv"><span class="en">Free to start. <em>Pay once.</em></span><span class="ar">مجاني للبداية. <em>ادفع مرة واحدة.</em></span></h2>
+  <h2 class="serif rv head" id="price-h"><span class="en">Free to start. <em>Pay once.</em></span><span class="ar">مجاني للبداية. <em>ادفع مرة واحدة.</em></span></h2>
   <div class="prices">
-   <div class="pr rv"><div><span class="en">Free</span><span class="ar">مجاني</span></div><div class="amt"><span class="en">AED 0</span><span class="ar">0 درهم</span></div><ul><li><span class="en">Up to 2 people and 25 documents</span><span class="ar">حتى شخصين و25 وثيقة</span></li><li><span class="en">Arabic and English reading</span><span class="ar">قراءة العربية والإنجليزية</span></li><li><span class="en">Reminders, widget and questions</span><span class="ar">التذكيرات والأداة والأسئلة</span></li></ul></div>
-   <div class="pr pro rv"><div><span class="en">Family Pro</span><span class="ar">العائلة برو</span></div><div class="amt"><span class="en">AED 149 once</span><span class="ar">149 درهماً مرة واحدة</span></div><ul><li><span class="en">Everyone in the family, no limit</span><span class="ar">كل أفراد العائلة بلا حد</span></li><li><span class="en">Passport chip reading</span><span class="ar">قراءة شريحة الجواز</span></li><li><span class="en">Share with family and Nearby sync</span><span class="ar">المشاركة مع العائلة والمزامنة القريبة</span></li></ul></div>
+   <div class="pr rv"><h3><span class="en">Free</span><span class="ar">مجاني</span></h3><div class="amt"><span class="en">AED 0</span><span class="ar">0 درهم</span></div><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="en">Up to 2 people and 25 documents</span><span class="ar">حتى شخصين و25 وثيقة</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="en">Arabic and English reading</span><span class="ar">قراءة العربية والإنجليزية</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="en">Reminders, widget and questions</span><span class="ar">التذكيرات والأداة والأسئلة</span></li></ul></div>
+   <div class="pr pro rv"><h3><span class="en">Family Pro</span><span class="ar">العائلة برو</span></h3><div class="amt"><span class="en">AED 149 once</span><span class="ar">149 درهماً مرة واحدة</span></div><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="en">Everyone in the family, no limit</span><span class="ar">كل أفراد العائلة بلا حد</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="en">Passport chip reading</span><span class="ar">قراءة شريحة الجواز</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="en">Share with family and Nearby sync</span><span class="ar">المشاركة مع العائلة والمزامنة القريبة</span></li></ul></div>
   </div>
   <p class="note"><span class="en">Planned prices, which may change before launch. No subscription.</span><span class="ar">أسعار مخططة قد تتغير قبل الإطلاق. بلا اشتراك.</span></p>
-  <h2 id="faq" class="serif rv" style="margin-top:90px;font-size:clamp(36px,4vw,56px)"><span class="en">Questions</span><span class="ar">أسئلة</span></h2>
-  <div id="faqs" style="max-width:900px"></div>
+  <h2 id="faq" class="serif rv faqh"><span class="en">Questions</span><span class="ar">أسئلة</span></h2>
+  <div id="faqs"></div>
  </div>
 </section>
 
-<div class="end" id="get"><div class="in">
- <h2 class="serif rv"><span class="en">Ready for the <em>next counter.</em></span><span class="ar">جاهز <em>للكاونتر القادم.</em></span></h2>
- <div class="ctas"><a class="btn big" href="https://github.com/lmdddolat/family-docs-download/releases/latest/download/family-docs.apk"><span class="en">Download for Android · 1.27.3</span><span class="ar">حمّل لأندرويد · 1.27.3</span></a></div>
+<section class="end" id="get" aria-labelledby="get-h"><div class="in">
+ <h2 class="serif rv" id="get-h"><span class="en">Ready for the <em>next counter.</em></span><span class="ar">جاهز <em>للكاونتر القادم.</em></span></h2>
+ <div class="ctas"><a class="btn big" href="https://github.com/lmdddolat/family-docs-download/releases/latest/download/family-docs.apk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg><span class="en">Download for Android · 1.27.3</span><span class="ar">حمّل لأندرويد · 1.27.3</span></a></div>
  <p class="meta"><span class="en">Free · Android APK · 100 MB. Android asks once to allow installs from your browser. The <a href="https://github.com/lmdddolat/family-docs-download/releases/latest">release page</a> lists the file's checksum. Google Play comes later.</span><span class="ar">مجاني · ملف APK لأندرويد · 100 ميغابايت. يطلب أندرويد مرة واحدة السماح بالتثبيت من المتصفح. وتعرض <a href="https://github.com/lmdddolat/family-docs-download/releases/latest">صفحة الإصدار</a> بصمة الملف. وسيأتي على Google Play لاحقاً.</span></p>
-</div></div>
+</div></section>
 <footer><span class="en">Family Docs is not linked to any government service. It keeps your own copies of your papers. Screens and the video use a made-up sample family.</span><span class="ar">وثائق العائلة غير مرتبط بأي جهة حكومية، بل يحفظ نسخك الخاصة من أوراقك. والشاشات والفيديو لعائلة افتراضية.</span> · <a href="https://github.com/lmdddolat/family-docs-download/releases/latest"><span class="en">Release page and checksum</span><span class="ar">صفحة الإصدار والبصمة</span></a></footer>
 
 <script>
@@ -239,7 +295,7 @@ const slides=[['s_home-v1271','What needs you <em>this month</em>','ما يحت�
 ['s_family-v1271','The whole family <em>at a glance</em>','العائلة كلها <em>في نظرة</em>','Each person with their papers, what is usually missing and what is due next.','كل شخص مع أوراقه، وما ينقص عادةً، وما يحين موعده.'],
 ['s_counter-v1271','Ready <em>at the counter</em>','جاهز <em>عند الكاونتر</em>','Name and main numbers in large type, with the screen kept bright.','الاسم والأرقام الرئيسية بخط كبير وشاشة ساطعة.'],
 ['s_check-v1271','Renewals, <em>step by step</em>','التجديد <em>خطوة بخطوة</em>','The usual UAE checklist is ready when a visa or ID is close to its date.','قائمة التجديد المعتادة جاهزة عندما يقترب موعد إقامة أو هوية.']];
-document.getElementById('rail').innerHTML=slides.map(s=>'<div class="slide"><div class="ph"><img src="'+s[0]+'.webp" alt="" loading="lazy"></div><div><h3>'+t(s[1],s[2])+'</h3><p>'+t(s[3],s[4])+'</p></div></div>').join('');
+document.getElementById('rail').innerHTML=slides.map(s=>'<div class="slide"><div class="ph"><img src="'+s[0]+'.webp" alt="" width="600" height="1298" loading="lazy" decoding="async"></div><div><h3>'+t(s[1],s[2])+'</h3><p>'+t(s[3],s[4])+'</p></div></div>').join('');
 const feats=[['Passport chip','شريحة الجواز','Hold a passport to the phone to read its chip and check the name and dates.','قرّب الجواز من الهاتف لقراءة شريحته والتحقق من الاسم والتواريخ.'],
 ['Car, home and more','السيارة والبيت وغيرها','Mulkiya, service, fines, tenancy and rent cheques, pets, trips and the domestic worker file.','الملكية والصيانة والمخالفات، الإيجار وشيكاته، الحيوانات والسفر وملف العاملة المنزلية.'],
 ['Receipts and warranties','الإيصالات والضمانات','Store, total, serial number and warranty end read from a photo.','المتجر والمبلغ والرقم التسلسلي ونهاية الضمان من صورة.'],
@@ -248,7 +304,7 @@ const feats=[['Passport chip','شريحة الجواز','Hold a passport to the 
 ['Backups you control','نسخ احتياطي بيدك','One file locked with your password, saved wherever you like.','ملف واحد مقفل بكلمة مرورك، تحفظه حيث تشاء.'],
 ['Subscriptions','الاشتراكات','Price and next renewal read from a screenshot, with a reminder first.','السعر وموعد التجديد من لقطة شاشة، مع تذكير مسبق.'],
 ['Share as a locked file or QR','شارك ملفاً مقفلاً أو رمز QR','Send a person\'s papers or a picked set as one file locked with a code.','أرسل أوراق شخص أو مجموعة تختارها في ملف واحد مقفل برمز.'],
-['Home screen widget','أداة الشاشة الرئيسية','The next three expiries and whose they are, without opening the app.','أقرب ثلاثة تواريخ انتهاء ولمن هي، دون فتح التطبيق.']];
+['Home screen widget','أداة الشاشة الرئيسية','Your next expiries and whose they are, as many as the widget fits, without opening the app.','أقرب تواريخ الانتهاء ولمن هي، بقدر ما تتسع له الأداة، دون فتح التطبيق.']];
 document.getElementById('feat').innerHTML=feats.map(f=>'<div class="rv"><h3>'+t(f[0],f[1])+'</h3><p>'+t(f[2],f[3])+'</p></div>').join('');
 const faqs=[
  ['Can anyone else see my documents?','No. There is no account and no server, and the app has no internet permission, so your papers stay on your phone unless you share a file yourself.','هل يستطيع أحد غيري رؤية مستنداتي؟','لا. لا يوجد حساب ولا خادم، وليست للتطبيق صلاحية إنترنت، فتبقى أوراقك على هاتفك إلا إذا شاركت ملفاً بنفسك.'],
@@ -261,22 +317,31 @@ const faqs=[
  ['Which phones does it work on?','Android phones. You can download the APK from this page now, and Google Play comes later. Nearby sync needs Android 13 or newer. An iPhone version is planned later.','على أي هواتف يعمل؟','على هواتف أندرويد. يمكنك تحميل التطبيق من هذه الصفحة الآن، وسيأتي على Google Play لاحقاً. والمزامنة القريبة تحتاج إلى أندرويد 13 أو أحدث. ونسخة الآيفون مخطط لها لاحقاً.'],
  ['Is it free?','Yes, for up to 2 people and 25 documents. Family Pro is a one-time payment for the whole family, with no subscription.','هل التطبيق مجاني؟','نعم، حتى شخصين و25 مستنداً. أما العائلة برو فدفعة واحدة للعائلة كلها بلا اشتراك.']
 ];
-document.getElementById('faqs').innerHTML=faqs.map(q=>'<details><summary>'+t(q[0],q[2])+'</summary><p>'+t(q[1],q[3])+'</p></details>').join('');
+document.getElementById('faqs').innerHTML=faqs.map(q=>'<details><summary><span>'+t(q[0],q[2])+'</span><span class="pl" aria-hidden="true"></span></summary><p>'+t(q[1],q[3])+'</p></details>').join('');
 const lb=document.getElementById('lang');
-function setLang(l){document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';lb.textContent=l==='ar'?'English':'العربية';document.getElementById('heroimg').src=l==='ar'?'s_ar_home-v1271.webp':'s_home-v1271.webp';try{localStorage.setItem('fd-lang',l)}catch(e){}}
+function setLang(l){document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';lb.textContent=l==='ar'?'English':'العربية';lb.lang=l==='ar'?'en':'ar';document.getElementById('heroimg').src=l==='ar'?'s_ar_home-v1271.webp':'s_home-v1271.webp';try{localStorage.setItem('fd-lang',l)}catch(e){}}
 lb.onclick=()=>setLang(document.documentElement.lang==='ar'?'en':'ar');
 setLang(location.hash==='#ar'?'ar':((()=>{try{return localStorage.getItem('fd-lang')}catch(e){}})()||'en'));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-// 3D float
-const objs=[...document.querySelectorAll('.obj')];let mx=0,my=0,tt=0;
+// 3D float: runs only while the hero is on screen and the tab is visible
+const objs=[...document.querySelectorAll('.obj')];let mx=0,my=0,tt=0,run=false,raf=0;
+const scene=document.getElementById('scene'),world=document.getElementById('world');
 function place(){const sy=scrollY;objs.forEach((o,i)=>{const d=+o.dataset.d,r=+o.dataset.r,x=+o.dataset.x;const bob=still?0:Math.sin(tt/900+i*1.7)*10;o.style.transform='translate3d('+(mx*d*.18)+'px,'+(bob+my*d*.12-Math.min(sy,900)*d/2400)+'px,'+d+'px) rotateZ('+(r+Math.min(sy,900)*x/1500)+'deg) rotateY('+(mx*20+x*1.4)+'deg) rotateX('+(-my*14+8)+'deg)'})}
-const world=document.getElementById('world');
-if(!still){addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;world.style.transform='rotateY('+(mx*8)+'deg) rotateX('+(-my*5)+'deg)'});(function loop(ts){tt=ts||0;place();requestAnimationFrame(loop)})()}else place();
+function loop(ts){tt=ts||0;place();raf=run?requestAnimationFrame(loop):0}
+function setRun(v){v=v&&!still&&!document.hidden;if(v===run)return;run=v;scene.classList.toggle('live',v);if(v&&!raf)raf=requestAnimationFrame(loop)}
+place();
+if(!still){addEventListener('pointermove',e=>{if(!run)return;mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;world.style.transform='rotateY('+(mx*8)+'deg) rotateX('+(-my*5)+'deg)'},{passive:true});
+ let onScreen=true;new IntersectionObserver(es=>{onScreen=es[0].isIntersecting;setRun(onScreen)}).observe(scene);
+ document.addEventListener('visibilitychange',()=>setRun(onScreen))}
 // horizontal pinned rail
-const hz=document.getElementById('how'),rail=document.getElementById('rail');
-function hrz(){if(innerWidth<=700){rail.style.transform='none';return}const r=hz.getBoundingClientRect();const p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));const max=rail.scrollWidth-innerWidth+60;const dir=document.documentElement.dir==='rtl'?1:-1;rail.style.transform='translateX('+(dir*p*max)+'px)'}
-addEventListener('scroll',hrz,{passive:true});addEventListener('resize',hrz);hrz();
+const hz=document.getElementById('how'),rail=document.getElementById('rail'),prog=document.getElementById('prog');let hzq=0;
+function hrz(){hzq=0;if(innerWidth<=700||still){rail.style.transform='none';return}const r=hz.getBoundingClientRect();const p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));const max=Math.max(0,rail.scrollWidth-innerWidth+48);const dir=document.documentElement.dir==='rtl'?1:-1;rail.style.transform='translate3d('+(dir*p*max)+'px,0,0)';prog.style.transform='scaleX('+p+')';hz.classList.toggle('live',r.top<innerHeight&&r.bottom>0)}
+addEventListener('scroll',()=>{if(!hzq)hzq=requestAnimationFrame(hrz)},{passive:true});addEventListener('resize',hrz);hrz();
+// nav background once the page scrolls
+const nav=document.getElementById('nav');const navq=()=>nav.classList.toggle('stuck',scrollY>8);addEventListener('scroll',navq,{passive:true});navq();
+// keep the language switch inside the language toggle
+lb.addEventListener('click',()=>{hrz()});
 </script>
 </body>
 </html>
